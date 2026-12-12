@@ -4,50 +4,30 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Sriram's personal website." />
+    <meta name="description" content="AI engineer in Brooklyn, NY. I build software at Nouveau Elevator and open-source tools for LLM reliability and agent evaluation." />
     <link rel="canonical" href="https://sriram369.github.io/" />
     <meta name="keywords" content="Sriram Naidu Thota, AI, Machine Learning, Johns Hopkins, Portfolio, Product Engineering" />
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sriram369.github.io/" />
-    <meta property="og:title" content="Sriram's Website" />
-    <meta property="og:description" content="Sriram's personal website." />
+    <meta property="og:title" content="Sriram Naidu Thota | AI Engineer" />
+    <meta property="og:description" content="AI engineer in Brooklyn, NY. I build software at Nouveau Elevator and open-source tools for LLM reliability and agent evaluation." />
     <meta property="og:image" content="https://sriram369.github.io/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sriram's Website" />
-    <meta name="twitter:description" content="Sriram's personal website." />
+    <meta name="twitter:title" content="Sriram Naidu Thota | AI Engineer" />
+    <meta name="twitter:description" content="AI engineer in Brooklyn, NY. I build software at Nouveau Elevator and open-source tools for LLM reliability and agent evaluation." />
     <meta name="twitter:image" content="https://sriram369.github.io/og-image.png" />
-    <title>Sriram's Website</title>
-    <meta name="theme-color" content="#f6f6f7" />
+    <title>Sriram Naidu Thota | AI Engineer</title>
     <meta name="color-scheme" content="light dark" />
     <link rel="preload" as="image" href="/img/sriram.webp" fetchpriority="high" />
     <script>
-      // Links from before the site had real URLs used hash routes ("#experience",
-      // "#projects/finrag"). Send them to the matching page before anything renders.
-      (function () {
-        var hash = location.hash.slice(1).toLowerCase().replace(/\/+$/, '');
-        if (!hash || location.pathname !== '/') return;
-        var first = hash.split('/')[0];
-        var renamed = { home: '/', experience: '/work/' };
-        var kept = ['education', 'projects', 'coursework', 'certifications', 'contact'];
-        if (renamed[first]) location.replace(renamed[first]);
-        else if (kept.indexOf(first) > -1) location.replace('/' + hash + '/');
-      })();
-    </script>
-    <script>
-      // Apply the saved or system theme before first paint so the page never flashes.
-      (function () {
-        var theme = null;
-        try { theme = localStorage.getItem('theme'); } catch (e) {}
-        if (theme !== 'light' && theme !== 'dark') {
-          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.dataset.theme = theme;
-        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0b0b0d');
-      })();
+      try {
+        const theme = localStorage.getItem('theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
     </script>
     <script type="application/ld+json">
       {
@@ -56,27 +36,20 @@
         "name": "Sriram Naidu Thota",
         "url": "https://sriram369.github.io/",
         "image": "https://sriram369.github.io/img/sriram.webp",
-        "jobTitle": "Software Engineer",
-        "worksFor": { "@type": "Organization", "name": "Nouveau Elevator Industries" },
+        "jobTitle": "AI Engineer",
+        "worksFor": { "@type": "Organization", "name": "Nouveau Elevator" },
         "alumniOf": [
           { "@type": "CollegeOrUniversity", "name": "Johns Hopkins University" },
-          { "@type": "CollegeOrUniversity", "name": "VIT Vellore" }
+          { "@type": "CollegeOrUniversity", "name": "Vellore Institute of Technology" }
         ],
         "sameAs": [
           "https://www.linkedin.com/in/sriramthota/",
-          "https://github.com/sriram369",
-          "https://x.com/chillybrosriram"
+          "https://github.com/sriram369"
         ]
       }
     </script>
   </head>
   <body>
-    <noscript>
-      <!-- Pages are pre-rendered. Without JavaScript, show content that would otherwise wait for its entry animation. -->
-      <style>
-        [style*="opacity"], [style*="transform"] { opacity: 1 !important; transform: none !important; }
-      </style>
-    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

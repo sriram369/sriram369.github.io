@@ -2,20 +2,15 @@
 
 This is the source for `sriram369.github.io`, Sriram's public personal website.
 
-The site now has two related jobs:
-
-- Public portfolio: present projects, education, experience, coursework, certifications, and contact.
-- Public evidence layer: show a curated achievement timeline with dated proof links and calm, verifiable claims.
-
-Private raw material, review notes, screenshots, and unfinished claims belong in the local-only `private/` folder. That folder is excluded from git and should not be pushed.
+The portfolio is a single static page. Edit the profile, work, projects, and education in `src/App.jsx`, the styles in `src/index.css`, and page metadata in `index.html`. Keep the PDF at `public/Sriram_Resume.pdf` so shared links continue to work.
 
 ## How the site is built
 
-- **Pages and URLs.** Every page has a real URL (`/work/`, `/projects/finrag/`, ...). Paths live in `src/lib/routes.js`. `npm run build` builds the client, then `scripts/prerender.mjs` renders each route to its own `index.html` with its own title, description, and link preview image, and writes `404.html` and `sitemap.xml`. Old hash links (`#experience`) are redirected by a small script in `index.html`.
-- **Content.** All text lives in `src/data/`: `site.js` (profile, nav, home page), `experience.js`, `projects.js`, `caseStudies.js`, `education.js`, `coursework.js`. Adding a project to `projects.js` gives it a card, a page, a search entry, and a sitemap entry.
-- **Design tokens.** Colors, type, radii, and shadows are CSS variables at the top of `src/index.css`, with light and dark values. Component classes (`.btn`, `.card`, `.chip`, `.field`) are defined there too.
-- **Ask Sri.** The assistant panel (`src/components/AskSri.jsx`) calls `api/chat.js`, a Vercel function that proxies to the model provider so the API key never reaches the browser. See `.env.example`.
-- **Local development.** `npm run dev` for the dev server, `npm run build && npm run preview` to check the pre-rendered output.
+Run `npm ci` and `npm run dev` for local development. Run `npm run verify` and then `npm run preview` to check the production build.
+
+Vite and React render the portfolio at build time. The browser only runs the theme switcher and compatibility handling for old links. `scripts/prerender.mjs` maps the previous page URLs to sections of the portfolio. The older project records in `src/data/projects.js` supply the project slugs for redirects.
+
+GitHub Pages deploys the verified build from `main`. The evidence workflow below is separate from the public page. Keep private material in the ignored `private/` directory.
 
 ## Development
 
@@ -64,23 +59,7 @@ For a quick local status summary, run:
 npm run status:evidence
 ```
 
-The public Achievements page renders from:
-
-```text
-src/data/achievements.js
-```
-
-After deployment, the public evidence layer is directly shareable at:
-
-```text
-https://sriram369.github.io/#achievements
-```
-
-Individual proof cards are also directly linkable, for example:
-
-```text
-https://sriram369.github.io/#achievements/openclaw
-```
+The evidence scripts use `src/data/achievements.js`. These records do not appear on the one-page portfolio.
 
 Generate a public-safe share summary with:
 
@@ -318,7 +297,7 @@ After publishing, compare the live GitHub Pages deployment with the local eviden
 npm run check:live
 ```
 
-That command writes to `private/export/live-site-check.md` and reports whether the deployed bundle appears to include the Proof Trail route and achievement IDs.
+Run this after building locally. It compares the live HTML, scripts, styles, and resume with the local build and writes the result to `private/export/live-site-check.md`.
 
 Check that the workflow commands and generated reports remain documented with:
 
