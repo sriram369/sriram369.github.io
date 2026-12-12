@@ -7,8 +7,6 @@ export const schools = [
     location: 'Washington D.C., USA',
     link: 'https://carey.jhu.edu/',
     logo: '/jhu-favicon.png',
-    photo: '/img/jhu.webp',
-    photoAlt: 'Sriram in cap and gown at the Johns Hopkins Carey graduation ceremony',
     blurb: 'Pursued this degree to learn how to apply AI and technology to improve existing businesses. Also led the on-campus social media team.',
     courses: ['Responsible AI', 'Generative AI', 'IT Consulting Lab Practicum', 'AI Essentials for Business', 'Human-AI Fusion'],
     links: [{ label: 'Transcript', href: '/Sriram_JHU_Marksheet.pdf', download: true }],
@@ -21,9 +19,6 @@ export const schools = [
     location: 'Vellore, Tamil Nadu, India',
     link: 'https://vit.ac.in/',
     logo: '/vit-favicon.jpg',
-    photo: '/img/vit.webp',
-    photoAlt: 'Sriram in a suit on the VIT Vellore campus lawn',
-    photoPosition: 'center 30%',
     blurb: 'Completed my engineering degree at one of the top 10 institutions in India.',
     links: [
       { label: 'Transcript', href: '/Sriram_VIT_Degree.pdf', download: true },
@@ -38,9 +33,6 @@ export const schools = [
     location: 'Singapore',
     link: 'https://nus.edu.sg/',
     logo: '/nus-favicon.png',
-    photo: '/img/nus.webp',
-    photoAlt: 'Sriram standing beside the NUS School of Computing sign',
-    photoPosition: 'center 55%',
     blurb: 'Studied AWS and Big Data Analytics at NUS; built Ikshana, a system that translates spoken English into American Sign Language for the hearing-impaired.',
     links: [
       { label: 'Letter of evaluation', href: '/Sriram_NUS_LOE.pdf', download: true },

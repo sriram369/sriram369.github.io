@@ -4,7 +4,7 @@ import { html } from '../dist-ssr/entry-server.js'
 
 const template = readFileSync('dist/index.html', 'utf8')
 const root = '<div id="root"></div>'
-if (!template.includes(root) || !html.includes('<h1>')) throw new Error('Missing portfolio markup')
+if (!template.includes(root) || !/<h1\b/.test(html)) throw new Error('Missing portfolio markup')
 writeFileSync('dist/index.html', template.replace(root, () => `<div id="root">${html}</div>`))
 
 // Preserve bookmarks from the multi-page site without indexing duplicate pages.

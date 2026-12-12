@@ -8,7 +8,7 @@ The portfolio is a single static page. Edit the profile, work, projects, and edu
 
 Run `npm ci` and `npm run dev` for local development. Run `npm run verify` and then `npm run preview` to check the production build.
 
-Vite and React render the portfolio at build time. The browser only runs the theme switcher and compatibility handling for old links. `scripts/prerender.mjs` maps the previous page URLs to sections of the portfolio. The older project records in `src/data/projects.js` supply the project slugs for redirects.
+Vite and React render the portfolio at build time. The browser adds the interactive wireframe, project simulations, theme switcher, email copy button, and support for old links. The demos run locally and make no API requests. `scripts/prerender.mjs` maps the previous page URLs to sections of the portfolio. The older project records in `src/data/projects.js` supply the project slugs for redirects.
 
 GitHub Pages deploys the verified build from `main`. The evidence workflow below is separate from the public page. Keep private material in the ignored `private/` directory.
 

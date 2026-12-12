@@ -1,3 +1,5 @@
+import { enableKnot } from './knot'
+import { setupDemos } from './demos'
 import './index.css'
 
 // Production ships the static markup. Only the dev server needs React in the browser.
@@ -38,4 +40,24 @@ const target = document.getElementById(aliases[fragment] || fragment)
 if (target && (import.meta.env.DEV || target.id !== location.hash.slice(1))) {
   history.replaceState(null, '', '#' + target.id)
   target.scrollIntoView()
+}
+
+enableKnot(document.querySelector('.knot'))
+setupDemos()
+
+const copy = document.querySelector('.copy')
+if (navigator.clipboard) {
+  copy.hidden = false
+  let timeout
+  copy.addEventListener('click', async () => {
+    const status = copy.nextElementSibling
+    try {
+      await navigator.clipboard.writeText(copy.previousElementSibling.textContent)
+      status.textContent = 'Copied'
+    } catch {
+      status.textContent = 'Copy failed'
+    }
+    clearTimeout(timeout)
+    timeout = setTimeout(() => { status.textContent = '' }, 2400)
+  })
 }
